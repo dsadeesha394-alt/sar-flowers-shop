@@ -10,5 +10,5 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "sar-flowers-shop"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "18747f98-f60b-4882-a881-5bd218505aae"
 migrations_dir = "migrations"
