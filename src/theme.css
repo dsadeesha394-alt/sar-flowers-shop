@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Maname&family=Abhaya+Libre:wght@500;600;700;800&family=Noto+Serif+Sinhala:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Serif+Tamil:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* Great Vibes (owner's English display / brand font, option 3) is
+   self-hosted so the brand script always renders. OFL-licensed;
+   latin + latin-ext subsets from Google Fonts. */
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/great-vibes-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/great-vibes-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  --text-xs: 12px; --text-xs--line-height: 16px;
+  --text-sm: 14px; --text-sm--line-height: 20px;
+  --text-base: 16px; --text-base--line-height: 24px;
+  --text-lg: 18px; --text-lg--line-height: 28px;
+  --text-xl: 20px; --text-xl--line-height: 28px;
+  --text-2xl: 24px; --text-2xl--line-height: 32px;
+  --text-3xl: 30px; --text-3xl--line-height: 36px;
+  --text-4xl: 36px; --text-4xl--line-height: 40px;
+  --text-5xl: 48px; --text-5xl--line-height: 52px;
+}
+
+/* Premium botanical marketplace palette (owner design upgrade 2026-12-29).
+   Balance target: ~60% ivory/white, 25% deep botanical green, 8% sage,
+   5% muted rose, 2% champagne. Tints below are color-mix derivations of
+   these colours only.
+   Owner readability upgrade (2026-12-29): every letter bold and colours
+   darkened, because the text was hard to see on a phone. The ivory
+   background stays light so the darker letters stand out against it;
+   accent backgrounds (sage/rose/champagne) are only deepened a little
+   so the dark letters on them keep strong contrast. */
+:root {
+  color-scheme: light;
+  --ivory: #F7F5EF;
+  --botanical: #16382A;
+  --sage: #9DBB9C;
+  --rose: #CE8F8A;
+  --champagne: #B8934F;
+  --charcoal: #131914;
+  --grey: #3F4C43;
+  --bg: var(--ivory);
+  --surface: #ffffff;
+  --text: var(--charcoal);
+  /* Secondary text is now a dark green-charcoal, not a pale grey. */
+  --dim: #2E3B32;
+  --border: color-mix(in srgb, var(--sage) 72%, var(--ivory));
+  --accent: var(--botanical);
+  --on-accent: var(--ivory);
+  --gold: var(--champagne);
+  --gold-soft: color-mix(in srgb, var(--champagne) 48%, var(--ivory));
+  --green-deep: var(--botanical);
+  --green: var(--botanical);
+  --sage-tint: color-mix(in srgb, var(--sage) 34%, var(--ivory));
+  --rose-tint: color-mix(in srgb, var(--rose) 30%, var(--ivory));
+  /* Rose text darkened to a deep rose-brown so it reads clearly. */
+  --rose-ink: #7A3833;
+  --champagne-tint: color-mix(in srgb, var(--champagne) 26%, var(--ivory));
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: color-mix(in srgb, var(--botanical) 62%, var(--charcoal));
+    --surface: var(--botanical);
+    --text: var(--ivory);
+    --dim: color-mix(in srgb, var(--sage) 78%, var(--ivory));
+    --border: color-mix(in srgb, var(--sage) 38%, var(--botanical));
+    --accent: var(--champagne);
+    --on-accent: var(--charcoal);
+    --sage-tint: color-mix(in srgb, var(--sage) 22%, var(--botanical));
+    --rose-tint: color-mix(in srgb, var(--rose) 24%, var(--botanical));
+    --rose-ink: color-mix(in srgb, var(--rose) 72%, var(--ivory));
+    --champagne-tint: color-mix(in srgb, var(--champagne) 22%, var(--botanical));
+  }
+}
+
+:root {
+  --font-si-heading: "Maname", "Abhaya Libre", "Noto Serif Sinhala", serif;
+  /* Sinhala description text: Abhaya Libre (owner chose option 4,
+     2026-12-29). Main Sinhala topics stay Maname above. */
+  --font-si-desc: "Abhaya Libre", "Noto Serif Sinhala", serif;
+  --font-si-editorial: "Abhaya Libre", "Noto Serif Sinhala", serif;
+  --font-si-body: "Noto Sans Sinhala", system-ui, sans-serif;
+  /* English display headings + S.A.R Flowers Shop brand text: Great Vibes
+     (owner chose option 3, 2026-12-29). Cormorant stays as fallback and for
+     small uppercase English labels / invoice PDF. */
+  --font-en-display: "Great Vibes", "Cormorant Garamond", cursive;
+  --font-en-body: "DM Sans", system-ui, sans-serif;
+  --font-ta-heading: "Noto Serif Tamil", serif;
+  --font-ta-body: "Noto Sans Tamil", sans-serif;
+  --ink-soft: var(--charcoal);
+  --rose-muted: var(--rose);
+}
+body {
+  font-family: var(--font-si-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-weight: 700;
+}
+/* Owner instruction (2026-12-29): EVERY letter bold, so the page is easy
+   to read on a phone. This deliberately overrides the lighter Tailwind
+   font-weight utilities (font-medium, font-semibold, …) used across the
+   storefront, admin and billing screens. Headings and display/brand
+   lettering go one step heavier. Maname and Great Vibes ship a single
+   weight, so the browser synthesises their bold; the other families use
+   their real 700/800 faces loaded above. */
+body * {
+  font-weight: 700 !important;
+}
+body h1, body h2, body h3, body h4, body h5, body h6,
+body .font-display, body .font-latin,
+body .brand-sar, body .brand-shop, body .brand-flowers,
+body strong, body b {
+  font-weight: 800 !important;
+}
+input::placeholder, textarea::placeholder {
+  font-weight: 700;
+  color: var(--dim);
+  opacity: 1;
+}
+[lang="si"] { font-family: var(--font-si-body); letter-spacing: normal; }
+[lang="si"] .font-display, [lang="si"] h1, [lang="si"] h2, [lang="si"] h3 {
+  font-family: var(--font-si-heading);
+  font-weight: 800;
+  letter-spacing: normal;
+  font-style: normal;
+  line-height: 1.3;
+}
+[lang="en"] { font-family: var(--font-en-body); }
+[lang="en"] .font-display, [lang="en"] h1, [lang="en"] h2, [lang="en"] h3 {
+  font-family: var(--font-en-display);
+  /* Great Vibes has a single weight; the bold the owner asked for is
+     synthesised. Normal letter-spacing keeps the letters connected, and
+     the taller line-height gives ascenders/descenders room. */
+  font-weight: 800;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+[lang="ta"] { font-family: var(--font-ta-body); line-height: 1.7; }
+[lang="ta"] .font-display, [lang="ta"] h1, [lang="ta"] h2, [lang="ta"] h3 {
+  font-family: var(--font-ta-heading);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.font-display { font-family: var(--font-si-heading); font-weight: 800; }
+.font-latin { font-family: var(--font-en-display); font-weight: 800; letter-spacing: normal; line-height: 1.3; }
+/* Brand wordmark lines (S.A.R / Flowers Shop) in Great Vibes script. */
+.brand-sar { font-family: var(--font-en-display); font-weight: 800; letter-spacing: 0.02em; line-height: 1.2; }
+.brand-shop { font-family: var(--font-en-display); font-weight: 800; letter-spacing: 0.02em; line-height: 1.2; }
+/* English display labels (flower names, Buy/Sell Flowers, Flower Quality
+   & Price) also in Great Vibes, title case at display sizes. */
+.brand-flowers { font-family: var(--font-en-display); font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; text-transform: none; }
+h1 { font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: 1.18; }
+h2 { font-size: clamp(1.9rem, 5vw, 3.1rem); }
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* Scroll reveal — restrained motion only */
+.reveal { opacity: 1; }
+.reveal.in { animation: reveal-in .6s cubic-bezier(.22,1,.36,1) both; }
+@keyframes reveal-in { from { opacity: .4; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal.in { animation: none; }
+  .marquee-track { animation: none !important; }
+  .hero-img { transform: none !important; }
+  .floaty { animation: none !important; }
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 52s linear infinite; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-10px) rotate(var(--r,0deg)); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.font-editorial { font-family: var(--font-si-editorial); }
+[lang="en"] .font-editorial { font-family: var(--font-en-display); }
+[lang="ta"] .font-editorial { font-family: var(--font-ta-heading); }
+
+/* Description text: Abhaya Libre in Sinhala, body fonts in English/Tamil.
+   Bold like everything else (owner instruction 2026-12-29). */
+.font-desc { font-family: var(--font-si-desc); font-weight: 700; line-height: 1.8; }
+[lang="en"] .font-desc { font-family: var(--font-en-body); font-weight: 700; line-height: 1.65; }
+[lang="ta"] .font-desc { font-family: var(--font-ta-body); font-weight: 700; line-height: 1.75; }

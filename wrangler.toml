@@ -1,0 +1,14 @@
+name = "sar-flowers-shop"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# The database. After you create it (README-SINHALA.md, step 6),
+# replace REPLACE_WITH_YOUR_D1_DATABASE_ID with the database_id
+# Cloudflare shows you. Keep the quotation marks.
+# There is no R2 section on purpose: R2 asks for a card, and this
+# site does not need it. Uploaded photos are kept in this database.
+[[d1_databases]]
+binding = "DB"
+database_name = "sar-flowers-shop"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
